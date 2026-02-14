@@ -1,0 +1,16 @@
+# GraalVM 
+./mvnw clean package -Dpackaging=docker-native -Pgraalvm -Djib.to.image=graalvm-based:v1.0.0
+
+# JVM
+ ./mvnw clean package jib:dockerBuild -Pjvm-docker -Djib.to.image=jvm-based:v1.0.0
+
+ # Run containers
+ docker run -d --name graalvm-based -p 8080:8080 graalvm-based:v1.0.0
+
+ docker run -d --name jvm-based -p 8081:8080 jvm-based:v1.0.0
+
+
+ # Check metrics
+ docker stats jvm-based graalvm-based
+
+ 
